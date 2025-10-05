@@ -1,0 +1,28 @@
+## YAML Template.
+---
+server:
+  port: 8080
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: productos
+          uri: lb://ms001001-productos
+          predicates:
+            - Path=/api/productos/**
+          filters:
+            - name: AuthenticationFiltering  
+eureka:
+  client:
+    service-url:
+      default-zone: http://localhost:8761/eureka
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    reactor.netty.http.client: DEBUG
+            
+            
